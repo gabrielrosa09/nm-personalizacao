@@ -1,0 +1,162 @@
+/* ==========================================================
+   NM Personalização — aulas.css
+   Tema sazonal de Volta às Aulas (garrafinha + toalhinha),
+   carregado DEPOIS de estilo.css.
+
+   Para desligar quando as aulas começarem:
+     1. dados/config.json → "tema": ""  e rode  node gerar.js
+     2. index.html e 404.html → apague os trechos marcados com "AULAS"
+   ========================================================== */
+
+:root {
+  --magenta: #e4572e;          /* vermelho maçã */
+  --magenta-escuro: #b8401d;
+  --ciano: #1f5fbf;            /* azul caneta */
+  --amarelo: #f5b700;          /* amarelo lápis */
+  --papel-2: #f3f7fc;
+  --papel-3: #e4edf8;
+  --linha: #d6e1ef;
+  --quadro: #24453a;           /* quadro-negro */
+  --giz: rgba(255, 255, 255, .9);
+  --pauta: rgba(31, 95, 191, .11);
+  --margem: rgba(228, 87, 46, .32);
+}
+
+/* ---------- Faixa de aviso no topo: quadro-negro ---------- */
+.faixa-aulas {
+  position: relative;
+  background: var(--quadro);
+  color: var(--giz);
+  text-align: center;
+  font-size: .92rem;
+  font-weight: 600;
+  padding: .6rem 1rem calc(.6rem + 6px);
+}
+.faixa-aulas::after {             /* moldura de madeira do quadro */
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 6px;
+  background: #b5803f;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.25);
+}
+.faixa-aulas a { color: var(--amarelo); font-weight: 700; white-space: nowrap; }
+.faixa-aulas a:hover { color: #fff; }
+
+/* ---------- Lápis no logo ---------- */
+.marca { position: relative; }
+.marca::before {
+  content: "";
+  position: absolute;
+  left: -12px; top: -10px;
+  width: 38px; height: 12px;
+  transform: rotate(-35deg);
+  pointer-events: none;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 20'%3E%3Crect x='1' y='3' width='9' height='14' rx='3' fill='%23f2a0b6' stroke='%2317123a' stroke-width='2'/%3E%3Crect x='10' y='3' width='5' height='14' fill='%23c9ced6' stroke='%2317123a' stroke-width='2'/%3E%3Crect x='15' y='3' width='33' height='14' fill='%23f5b700' stroke='%2317123a' stroke-width='2'/%3E%3Cpath d='M48 3l13 7-13 7z' fill='%23f3d6a8' stroke='%2317123a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M57 8l4 2-4 2z' fill='%2317123a'/%3E%3C/svg%3E");
+}
+
+/* ---------- Botões de WhatsApp: hover azul caneta ---------- */
+.btn--zap:hover, .zap-flutuante:hover {
+  background: var(--ciano);
+  color: #fff;
+  box-shadow: 0 10px 24px -6px rgba(31, 95, 191, .55);
+}
+.btn--zap:hover svg, .zap-flutuante:hover svg { animation: pular .5s ease-in-out; }
+@keyframes pular {
+  40% { transform: translateY(-4px); }
+  70% { transform: translateY(1px); }
+}
+
+/* ---------- Efeito de desregistro: azul + vermelho ---------- */
+.cmyk {
+  text-shadow:
+    -3px -2px 0 rgba(31, 95, 191, .8),
+     3px  2px 0 rgba(228, 87, 46, .85);
+}
+@keyframes registrar {
+  from { text-shadow: -14px -8px 0 rgba(31,95,191,.8), 14px 8px 0 rgba(228,87,46,.85); }
+  to   { text-shadow: -3px -2px 0 rgba(31,95,191,.8), 3px 2px 0 rgba(228,87,46,.85); }
+}
+
+/* ---------- Hero: folha de caderno ---------- */
+.hero {
+  background:
+    radial-gradient(60% 50% at 85% 10%, rgba(245,183,0,.18), transparent 70%),
+    linear-gradient(90deg, transparent 46px, var(--margem) 46px 48px, transparent 48px),
+    repeating-linear-gradient(transparent 0 33px, var(--pauta) 33px 35px),
+    var(--papel);
+}
+.hero .container { position: relative; z-index: 1; }
+
+/* Ilustração do hero: tinta CMYK vira azul, vermelho e amarelo escolar */
+.hero-arte [fill="#00a3e0"] { fill: #1f5fbf; }
+.hero-arte [fill="#e11d74"] { fill: #e4572e; }
+.hero-arte [fill="#ffd100"] { fill: #f5b700; }
+
+/* ---------- Vitrine de Volta às Aulas (index.html#volta-as-aulas) ---------- */
+.vitrine-aulas {
+  position: relative;
+  background:
+    linear-gradient(90deg, transparent 46px, var(--margem) 46px 48px, transparent 48px),
+    repeating-linear-gradient(transparent 0 33px, var(--pauta) 33px 35px),
+    var(--papel-2);
+}
+.vitrine-aulas .galeria-item img { object-position: center; }
+.vitrine-aulas .vitrine-acoes { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.75rem; }
+.vitrine-aulas .eyebrow { color: var(--ciano); }
+
+/* ---------- Ocasiões: Volta às aulas em destaque ---------- */
+.chips li.destaque {
+  background: var(--ciano);
+  border-color: var(--ciano);
+  color: #fff;
+}
+
+/* ---------- Quem faz: quadro-negro ---------- */
+.sobre .quadro { background: var(--quadro); }
+.sobre .quadro::after {
+  background: conic-gradient(var(--magenta), var(--amarelo), var(--ciano), var(--magenta));
+}
+
+/* ---------- Faixa CTA: quadro-negro com rabiscos de giz ---------- */
+.faixa-cta {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(40% 60% at 10% 20%, rgba(255,255,255,.06), transparent 70%),
+    radial-gradient(35% 50% at 90% 85%, rgba(255,255,255,.05), transparent 70%),
+    var(--quadro);
+  border-block: 10px solid #b5803f;
+}
+.faixa-cta .container { position: relative; z-index: 1; }
+.faixa-cta::after {               /* contas de giz: "1+1=2", "ABC" */
+  content: "ABC   1 + 1 = 2   ✏   a e i o u";
+  position: absolute; left: 0; right: 0; bottom: .6rem;
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: 1rem;
+  letter-spacing: .3em;
+  color: rgba(255,255,255,.14);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---------- Rodapé: régua ---------- */
+.rodape { position: relative; border-top: 0; padding-top: 3.5rem; }
+.rodape::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0;
+  height: 18px;
+  background:
+    repeating-linear-gradient(90deg, rgba(23,18,58,.7) 0 1px, transparent 1px 50px) 0 0 / 100% 10px no-repeat,
+    repeating-linear-gradient(90deg, rgba(23,18,58,.45) 0 1px, transparent 1px 10px) 0 0 / 100% 5px no-repeat,
+    var(--amarelo);
+  box-shadow: inset 0 -2px 0 rgba(23,18,58,.15);
+}
+
+/* celular: sem linha de margem (cruzaria o texto) */
+@media (max-width: 700px) {
+  .hero, .vitrine-aulas { --margem: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--zap:hover svg, .zap-flutuante:hover svg { animation: none; }
+}

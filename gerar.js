@@ -44,11 +44,21 @@ const marcaSvg = `<svg viewBox="0 0 64 64" aria-hidden="true">
   <g fill="none" stroke="#17123a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 49V19l15 30V19"/><path d="M35 49V19l8 17 8-17v30"/></g>
 </svg>`;
 
-/* ---------------- tema de Natal (liga/desliga em config.json → "natal") ---------------- */
-function faixaNatal() {
-  if (!cfg.natal) return '';
-  return `
-<div class="faixa-natal">🎄 Encomendas de Natal abertas — peça com antecedência e garanta seus presentes personalizados. <a href="${zap('Olá! Vi o site da NM Personalização e quero encomendar presentes de Natal.')}" target="_blank" rel="noopener">Encomendar pelo WhatsApp →</a></div>`;
+/* ---------------- tema sazonal (config.json → "tema": "aulas" | "natal" | "") ---------------- */
+const TEMAS = {
+  natal: {
+    css: 'natal.css',
+    faixa: () => `<div class="faixa-natal">🎄 Encomendas de Natal abertas — peça com antecedência e garanta seus presentes personalizados. <a href="${zap('Olá! Vi o site da NM Personalização e quero encomendar presentes de Natal.')}" target="_blank" rel="noopener">Encomendar pelo WhatsApp →</a></div>`,
+  },
+  aulas: {
+    css: 'aulas.css',
+    faixa: () => `<div class="faixa-aulas">🎒 Volta às aulas: garrafinha e toalhinha com o nome do seu filho — encomende antes do início das aulas. <a href="${zap('Olá! Vi o site da NM Personalização e quero garrafinha e toalhinha personalizadas para a volta às aulas.')}" target="_blank" rel="noopener">Encomendar pelo WhatsApp →</a></div>`,
+  },
+};
+const tema = TEMAS[cfg.tema] || null;
+
+function faixaTema() {
+  return tema ? `\n${tema.faixa()}` : '';
 }
 
 /* ---------------- cabeçalho / rodapé compartilhados ---------------- */
@@ -133,7 +143,7 @@ function head({ titulo, meta, canonical, imagem, extra = '' }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/estilo.css">${cfg.natal ? '\n<link rel="stylesheet" href="../css/natal.css">' : ''}
+<link rel="stylesheet" href="../css/estilo.css">${tema ? `\n<link rel="stylesheet" href="../css/${tema.css}">` : ''}
 ${extra}
 </head>`;
 }
@@ -277,7 +287,7 @@ function paginaProduto(p, imagem) {
     extra: `<script type="application/ld+json">${JSON.stringify(schema)}</script>`,
   })}
 <body>
-${faixaNatal()}${cabecalho(base)}
+${faixaTema()}${cabecalho(base)}
 
 <main>
   <section class="${sec()}" style="padding-top:2.5rem">
