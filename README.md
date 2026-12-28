@@ -19,7 +19,7 @@ gerar.js                gera produtos/*.html, sitemap.xml, robots.txt e placehol
 ## Trocar as fotos placeholder por fotos reais
 
 1. Salve a foto como `img/produtos/<slug>.jpg` (ou `.png`/`.webp`).
-   Slugs: `camisetas`, `canecas`, `copos`, `toalhinhas`, `sacochilas`, `jogo-americano`, `banners`, `peliculas-envelopamento`, `lembrancinhas`.
+   Slugs: `camisetas`, `canecas`, `copos`, `toalhinhas`, `sacochilas`, `jogo-americano`, `peliculas-envelopamento`, `lembrancinhas`.
 2. Redimensione para ~1200×900 px (proporção 4:3) e comprima (squoosh.app funciona bem). Foto pesada = site lento = Google penaliza.
 3. Rode `node gerar.js`. As páginas de produto passam a usar a foto.
 4. No `index.html`, troque manualmente `img/produtos/<slug>.svg` por `<slug>.jpg` nos cards.
